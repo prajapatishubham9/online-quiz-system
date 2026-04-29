@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz in Progress - Shubham's Web Dev</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-gray-800 transition-colors duration-500 overflow-x-hidden relative flex flex-col min-h-screen">
+    
+    <!-- Background -->
+    <div class="fixed inset-0 bg-[url('saas_bg.png')] bg-cover bg-center -z-20"></div>
+    <div class="fixed inset-0 bg-gray-900/40 backdrop-blur-sm -z-10"></div>
+
+    <!-- Top Nav -->
+    <nav class="w-full p-4 absolute top-0 left-0 right-0 z-50 flex justify-between items-center">
+        <div class="flex items-center text-white">
+            <i class="fa-solid fa-code text-blue-400 text-2xl mr-2"></i>
+            <span class="font-extrabold text-xl tracking-tight">Quiz<span class="text-blue-400">Master</span></span>
+        </div>
+        <a href="index.html" class="text-white/80 hover:text-white flex items-center text-sm font-bold bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full backdrop-blur-md transition-all">
+            <i class="fa-solid fa-arrow-left mr-2"></i> Exit Quiz
+        </a>
+    </nav>
+
+    <!-- Main Content centered -->
+    <div class="flex-grow flex items-center justify-center p-4 mt-16">
+        <!-- Main Container Card -->
+        <main class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-3xl overflow-hidden relative border border-white/60">
+            
+            <!-- ================= QUIZ VIEW ================= -->
+            <!-- FIX: Changed h-[500px] to min-h-[550px] flex-grow so footer is never hidden -->
+            <section id="quiz-view" class="view-section active-view flex flex-col min-h-[550px] flex-grow">
+                <!-- Header -->
+                <header class="bg-gray-900 text-white p-4 flex justify-between items-center shadow-md relative z-10">
+                    <div class="font-bold text-sm bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-700">
+                        Q <span id="current-question-num" class="text-blue-400">1</span>/<span id="total-questions-num">10</span>
+                    </div>
+                    <div class="font-mono font-bold text-lg flex items-center bg-blue-600/20 text-blue-400 border border-blue-500/30 px-3 py-1.5 rounded-lg timer-container">
+                        <i class="fa-solid fa-stopwatch mr-2 animate-pulse"></i>
+                        <span id="time-left">60</span>s
+                    </div>
+                </header>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-gray-200 h-1.5">
+                    <div id="progress-bar" class="bg-gradient-to-r from-blue-400 to-blue-600 h-1.5 transition-all duration-300 w-[10%]"></div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 md:p-8 flex-grow flex flex-col justify-center relative bg-white">
+                    <h3 id="question-text" class="text-xl font-bold text-gray-800 mb-6 leading-snug">
+                        Question text goes here?
+                    </h3>
+                    <div id="options-container" class="space-y-3">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="p-4 md:p-6 border-t border-gray-100 flex justify-between bg-gray-50 rounded-b-3xl mt-auto">
+                    <button id="prev-btn" class="px-5 py-2.5 rounded-xl font-medium text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+                        <i class="fa-solid fa-angle-left mr-1"></i> Prev
+                    </button>
+                    <button id="next-btn" class="px-5 py-2.5 rounded-xl font-medium text-white bg-blue-600 hover:bg-blue-700 shadow-md transition-colors">
+                        Next <i class="fa-solid fa-angle-right ml-1"></i>
+                    </button>
+                    <button id="submit-btn" class="hidden px-5 py-2.5 rounded-xl font-medium text-white bg-green-500 hover:bg-green-600 shadow-md transition-colors">
+                        Submit <i class="fa-solid fa-check ml-1"></i>
+                    </button>
+                </footer>
+            </section>
+
+            <!-- ================= RESULT VIEW ================= -->
+            <section id="result-view" class="p-8 text-center view-section hidden">
+                <div class="mb-4">
+                    <div id="result-icon-container" class="inline-flex items-center justify-center w-20 h-20 rounded-full mb-3 bg-green-100 text-green-500">
+                        <i id="result-icon" class="fa-solid fa-trophy text-4xl"></i>
+                    </div>
+                    <h3 id="result-title" class="text-2xl font-bold text-gray-900 mb-1">Quiz Completed!</h3>
+                    <p id="result-message" class="text-sm text-gray-500 font-medium">Here is your summary.</p>
+                </div>
+
+                <div class="flex justify-center mb-6 relative">
+                    <svg class="w-32 h-32 transform -rotate-90">
+                        <circle class="text-gray-100" stroke-width="10" stroke="currentColor" fill="transparent" r="55" cx="64" cy="64" />
+                        <circle id="score-circle" class="text-blue-500 transition-all duration-1000 ease-out drop-shadow-md" stroke-width="10" stroke-dasharray="345" stroke-dashoffset="345" stroke-linecap="round" stroke="currentColor" fill="transparent" r="55" cx="64" cy="64" />
+                    </svg>
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+                        <span id="score-text" class="text-3xl font-extrabold text-gray-800">0</span>
+                        <span class="text-xs text-gray-500 block uppercase tracking-wider font-bold">out of 10</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="bg-white border border-green-200 rounded-xl p-3 shadow-sm">
+                        <div class="text-green-500 text-xs font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-check mr-1"></i>Correct</div>
+                        <div id="correct-count" class="text-2xl font-black text-green-600">0</div>
+                    </div>
+                    <div class="bg-white border border-red-200 rounded-xl p-3 shadow-sm">
+                        <div class="text-red-500 text-xs font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-xmark mr-1"></i>Wrong</div>
+                        <div id="wrong-count" class="text-2xl font-black text-red-600">0</div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <button id="restart-btn" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Play Again
+                    </button>
+                    <button id="review-btn" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold py-3 px-6 rounded-xl border border-blue-200 transition-all">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i> Review Answers
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= REVIEW VIEW ================= -->
+            <section id="review-view" class="view-section hidden flex flex-col h-[550px]">
+                <header class="bg-gray-900 text-white p-4 flex justify-between items-center sticky top-0 z-10 shadow-md">
+                    <h3 class="font-bold text-md"><i class="fa-solid fa-list-check mr-2"></i>Detailed Review</h3>
+                    <button id="back-to-result-btn" class="bg-gray-800 hover:bg-gray-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </header>
+                
+                <div id="review-container" class="p-5 overflow-y-auto flex-grow space-y-5 bg-gray-50/50">
+                    <!-- Review items injected here -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

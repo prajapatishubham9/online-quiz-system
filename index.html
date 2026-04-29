@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Online Quiz System - Shubham</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-gray-800 transition-colors duration-500 overflow-x-hidden">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="w-full bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-code text-blue-600 text-3xl mr-3"></i>
+                    <span class="font-extrabold text-2xl tracking-tight text-gray-900">Quiz<span class="text-blue-600">Master</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#features" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Features</a>
+                    <a href="#how-it-works" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">How it Works</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Testimonials</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="login-btn" class="text-gray-600 font-medium hover:text-blue-600 transition-colors">Log In</button>
+                    <button id="register-btn" class="bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100 py-2.5 px-5 rounded-full transition-colors">Sign Up</button>
+                    <a href="quiz.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-full transition-all shadow-lg hover:shadow-blue-500/30 transform hover:-translate-y-0.5 inline-block text-center">
+                        Play Quiz
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-blue-600 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative pt-20 pb-20 lg:pt-32 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100/80 backdrop-blur text-blue-800 font-bold text-sm mb-6 shadow-sm border border-blue-200">
+                        <i class="fa-solid fa-star text-yellow-500 mr-2"></i> Rated #1 for Web Devs
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-tight mb-6">
+                        Shubham's Web <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Interactive Quizzes</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto lg:mx-0 font-medium">
+                        Elevate your coding journey with lightning-fast challenges in HTML, CSS, JavaScript, and React. Battle the clock, analyze your performance instantly, and transform into an elite developer.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#categories-section" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-full transition-all shadow-xl hover:shadow-blue-500/40 transform hover:-translate-y-1 text-center text-lg">
+                            Explore Categories <i class="fa-solid fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="#how-it-works" class="bg-white/90 backdrop-blur hover:bg-white text-gray-800 font-bold py-4 px-8 rounded-full transition-all shadow-md border border-gray-200 hover:border-gray-300 text-center flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-circle-play text-blue-600 mr-2 text-xl"></i> See How it Works
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="flex justify-center relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-400 to-purple-500 blur-3xl opacity-30 rounded-full transform scale-110 -z-10"></div>
+                    <img src="hero_3d_illustration.png" alt="3D Developers collaborating on quiz" class="w-full max-w-lg object-contain drop-shadow-2xl animate-[fadeIn_1s_ease-in-out]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CATEGORIES SECTION ================= -->
+    <section id="categories-section" class="py-20 bg-gray-50 border-t border-gray-200 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-blue-600 font-bold uppercase tracking-wider text-sm mb-2">Select a Topic</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Quiz Categories</h3>
+                <p class="text-lg text-gray-600">Dive into our curated challenges and prove your expertise across modern web technologies.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- HTML Category -->
+                <a href="quiz.html?category=html" class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="cat_html.png" alt="HTML5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <i class="fa-brands fa-html5 absolute bottom-4 left-4 text-orange-500 text-3xl drop-shadow-md"></i>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xl font-extrabold text-gray-900 mb-2">HTML5 Essentials</h4>
+                            <p class="text-sm text-gray-600 mb-4">Master the backbone of the web. Prove your structural expertise. 5 Questions.</p>
+                        </div>
+                        <div class="text-blue-600 font-bold text-sm flex items-center group-hover:text-blue-800 transition-colors">
+                            Start Quiz <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- CSS Category -->
+                <a href="quiz.html?category=css" class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="cat_css.png" alt="CSS3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <i class="fa-brands fa-css3-alt absolute bottom-4 left-4 text-blue-500 text-3xl drop-shadow-md"></i>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xl font-extrabold text-gray-900 mb-2">CSS3 Mastery</h4>
+                            <p class="text-sm text-gray-600 mb-4">Unleash your inner designer. Conquer advanced styling techniques. 5 Questions.</p>
+                        </div>
+                        <div class="text-blue-600 font-bold text-sm flex items-center group-hover:text-blue-800 transition-colors">
+                            Start Quiz <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- JS Category -->
+                <a href="quiz.html?category=js" class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="cat_js.png" alt="JavaScript" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <i class="fa-brands fa-js absolute bottom-4 left-4 text-yellow-400 text-3xl drop-shadow-md"></i>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xl font-extrabold text-gray-900 mb-2">JavaScript Basics</h4>
+                            <p class="text-sm text-gray-600 mb-4">Command the browser. Flex your logic and algorithmic muscles. 5 Questions.</p>
+                        </div>
+                        <div class="text-blue-600 font-bold text-sm flex items-center group-hover:text-blue-800 transition-colors">
+                            Start Quiz <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- React Category -->
+                <a href="quiz.html?category=react" class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="cat_react.png" alt="React.js" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <i class="fa-brands fa-react absolute bottom-4 left-4 text-cyan-400 text-3xl drop-shadow-md"></i>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xl font-extrabold text-gray-900 mb-2">React Fundamentals</h4>
+                            <p class="text-sm text-gray-600 mb-4">Build dynamic interfaces. Test your grasp of modern UI engineering. 5 Questions.</p>
+                        </div>
+                        <div class="text-blue-600 font-bold text-sm flex items-center group-hover:text-blue-800 transition-colors">
+                            Start Quiz <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= STATS SECTION ================= -->
+    <section class="border-y border-gray-200 bg-white py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-extrabold text-blue-600 mb-2">50k+</div>
+                    <div class="text-sm font-bold text-gray-500 uppercase tracking-wide">Active Users</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-extrabold text-blue-600 mb-2">1M+</div>
+                    <div class="text-sm font-bold text-gray-500 uppercase tracking-wide">Quizzes Taken</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-extrabold text-blue-600 mb-2">4.9/5</div>
+                    <div class="text-sm font-bold text-gray-500 uppercase tracking-wide">User Rating</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-extrabold text-blue-600 mb-2">100%</div>
+                    <div class="text-sm font-bold text-gray-500 uppercase tracking-wide">Free to Play</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION ================= -->
+    <section id="features" class="py-24 bg-gray-50 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-blue-600 font-bold uppercase tracking-wider text-sm mb-2">Why Choose Us</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Everything you need to master coding</h3>
+                <p class="text-lg text-gray-600">Our platform provides the most effective, engaging way to learn and test your web development knowledge.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-bolt text-2xl text-blue-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Lightning Fast UX</h4>
+                    <p class="text-gray-600 leading-relaxed">Experience zero lag between questions. Our optimized platform ensures you focus on answering, not waiting.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-chart-line text-2xl text-purple-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Detailed Analytics</h4>
+                    <p class="text-gray-600 leading-relaxed">Don't just get a score. Review every answer meticulously to understand your mistakes and learn faster.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-mobile-screen-button text-2xl text-green-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Play Anywhere</h4>
+                    <p class="text-gray-600 leading-relaxed">Fully responsive design means you can take quizzes on your desktop, tablet, or mobile phone seamlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how-it-works" class="py-24 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-blue-600 font-bold uppercase tracking-wider text-sm mb-2">Simple Process</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">How it works</h3>
+                    <p class="text-lg text-gray-600 mb-8">Get started in seconds. No complex registration required to take your first test.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex">
+                            <div class="flex-shrink-0 mr-5">
+                                <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-lg">1</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Click Start</h4>
+                                <p class="text-gray-600">Simply hit the "Play Quiz Now" button at the top of the page. No account needed for the free tier.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 mr-5">
+                                <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-lg">2</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Beat the Clock</h4>
+                                <p class="text-gray-600">You have 60 seconds to answer 10 questions. Think fast and trust your knowledge.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 mr-5">
+                                <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-lg">3</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Analyze Results</h4>
+                                <p class="text-gray-600">Review your final score and check detailed answers to improve for next time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center items-center">
+                    <img src="hero_image.png" alt="Coding workspace" class="z-10 relative object-contain w-full max-w-lg drop-shadow-xl hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS SECTION ================= -->
+    <section id="testimonials" class="py-24 bg-gray-50 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-blue-600 font-bold uppercase tracking-wider text-sm mb-2">Success Stories</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Trusted by developers worldwide</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"This platform completely changed how I prepare for technical interviews. The timed quizzes are incredibly realistic and stressful in a good way!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold mr-3">SJ</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Sarah Jenkins</div>
+                            <div class="text-sm text-gray-500">Frontend Engineer</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"The instant feedback and detailed analytics helped me identify my weak spots in JavaScript closures and promises instantly."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold mr-3">MC</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Marcus Chen</div>
+                            <div class="text-sm text-gray-500">Fullstack Developer</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"Clean UI, smooth animations, and zero lag. It's a joy to use. Highly recommend for any beginner or intermediate developer."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold mr-3">AL</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Amanda Lopez</div>
+                            <div class="text-sm text-gray-500">CS Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA SECTION ================= -->
+    <section class="py-20 bg-blue-700 relative overflow-hidden z-10">
+        <div class="absolute inset-0 bg-[url('saas_bg.png')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">Ready to Ignite Your Coding Career?</h2>
+            <p class="text-xl text-blue-100 mb-10">Join 50,000+ developers actively leveling up their skills and landing dream jobs every single day.</p>
+            <button onclick="window.scrollTo(0,0)" class="bg-white text-blue-700 hover:bg-gray-100 font-bold py-4 px-10 rounded-full transition-all shadow-xl text-lg transform hover:scale-105">
+                Take the Free Quiz Now
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gray-900 pt-20 pb-10 border-t border-gray-800 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-code text-blue-500 text-3xl mr-3"></i>
+                        <span class="font-extrabold text-2xl tracking-tight text-white">Quiz<span class="text-blue-500">Master</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        The ultimate platform for web developers to test their knowledge, learn new concepts, and prepare for interviews.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 tracking-wide">Product</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Testimonials</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 tracking-wide">Resources</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Developer API</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Community</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 tracking-wide">Subscribe</h4>
+                    <p class="text-gray-400 mb-4">Get the latest web dev questions sent to your inbox weekly.</p>
+                    <form class="flex flex-col space-y-3">
+                        <input type="email" placeholder="Enter your email" class="bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all w-full">
+                        <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-colors w-full">
+                            Subscribe Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 QuizMaster. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= LOGIN MODAL ================= -->
+    <div id="login-modal" class="fixed inset-0 z-[100] bg-gray-900/60 backdrop-blur-sm hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 transform scale-95 transition-transform duration-300 relative">
+            <button id="close-login-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <i class="fa-solid fa-code text-blue-600 text-4xl mb-3"></i>
+                <h3 class="text-2xl font-extrabold text-gray-900">Welcome Back</h3>
+                <p class="text-gray-500 text-sm mt-1">Log in to track your quiz history.</p>
+            </div>
+            <form class="space-y-4" onsubmit="event.preventDefault(); alert('Login successful!'); document.getElementById('close-login-btn').click();">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="you@example.com">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-sm font-medium text-gray-700">Password</label>
+                        <a href="#" class="text-xs text-blue-600 hover:underline">Forgot password?</a>
+                    </div>
+                    <input type="password" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-md mt-2">
+                    Log In
+                </button>
+            </form>
+            <div class="mt-6 text-center text-sm text-gray-600">
+                Don't have an account? <button id="switch-to-register" class="text-blue-600 font-bold hover:underline">Sign up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= REGISTER MODAL ================= -->
+    <div id="register-modal" class="fixed inset-0 z-[100] bg-gray-900/60 backdrop-blur-sm hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 transform scale-95 transition-transform duration-300 relative">
+            <button id="close-register-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <i class="fa-solid fa-user-plus text-blue-600 text-4xl mb-3"></i>
+                <h3 class="text-2xl font-extrabold text-gray-900">Create an Account</h3>
+                <p class="text-gray-500 text-sm mt-1">Join QuizMaster to save your progress.</p>
+            </div>
+            <form class="space-y-4" onsubmit="event.preventDefault(); alert('Registration successful!'); document.getElementById('close-register-btn').click();">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-md mt-2">
+                    Sign Up
+                </button>
+            </form>
+            <div class="mt-6 text-center text-sm text-gray-600">
+                Already have an account? <button id="switch-to-login" class="text-blue-600 font-bold hover:underline">Log in</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
